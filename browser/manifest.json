@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "FloxaAI Creator Calculators",
+  "version": "1.0.0",
+  "description": "Local creator planning calculators and links to matching FloxaAI tools. No browser permissions or generation requests.",
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
