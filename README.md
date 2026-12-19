@@ -47,6 +47,8 @@ The response returns 390 estimated words and a URL to the associated free tool. 
 
 ## AI assistant integration
 
+Published in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=floxaai-creator-calculators) as `io.github.Ap910143/floxaai-creator-calculators`, version 1.0.0. The registry returned an active record on 19 December 2026. The [release workflow](https://github.com/Ap910143/FloxaAI-Creator-Integrations/actions/runs/50536788850) verified the endpoint and published the packages and listing.
+
 For an assistant or editor supporting custom Streamable HTTP MCP servers, use this remote endpoint:
 
 ```
