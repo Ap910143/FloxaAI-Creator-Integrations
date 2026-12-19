@@ -9,5 +9,6 @@ function check($condition) { if (!$condition) { fwrite(STDERR,"Shortcode asserti
 $html=floxaai_creator_tool_shortcode(array('tool'=>'narration-word-budget','ref'=>'AFF123'));
 check(str_contains($html,'embed=1') && str_contains($html,'ref=AFF123') && str_contains($html,'commission'));
 check(!str_contains(floxaai_creator_tool_shortcode(array('tool'=>'evil.example')), '<iframe'));
-check(!str_contains(floxaai_creator_tool_shortcode(array('ref'=>'<script>')), 'ref='));
+$invalid = html_entity_decode(floxaai_creator_tool_shortcode(array('ref'=>'<script>')), ENT_QUOTES);
+check(!preg_match('/[?&]ref=/', $invalid));
 echo "WordPress shortcode tests passed\n";
