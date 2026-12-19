@@ -1,0 +1,60 @@
+{
+  "name": "FloxaAI narration word budget (read-only)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "2238354d-00ce-41ba-a3ad-f488c6e816cd",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.floxaai.com/api/integrations/calculate/narration-word-budget",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "minutes",
+              "value": "3"
+            },
+            {
+              "name": "wpm",
+              "value": "130"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9a09af66-c45b-4a7c-9a0f-859adf3de424",
+      "name": "Calculate word budget",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Calculate word budget",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
