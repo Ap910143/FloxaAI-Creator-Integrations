@@ -1,0 +1,6 @@
+import {calculators,calculate,toolUrl} from "./calculator.mjs";
+const select=document.querySelector("#tool"),fields=document.querySelector("#fields"),form=document.querySelector("#form"),result=document.querySelector("#result"),ref=document.querySelector("#ref"),open=document.querySelector("#open");
+for(const [slug,item] of Object.entries(calculators)){const option=document.createElement("option");option.value=slug;option.textContent=item.label;select.append(option);}
+function refresh(){fields.replaceChildren();for(const [name,title,value,min,max] of calculators[select.value].fields){const label=document.createElement("label");label.textContent=title;const input=document.createElement("input");input.name=name;input.type="number";input.min=min;input.max=max;input.step="any";input.value=value;input.required=true;label.append(input);fields.append(label);}result.textContent="";update();}
+function update(){open.href=toolUrl(select.value,ref.value);}
+select.addEventListener("change",refresh);ref.addEventListener("input",update);form.addEventListener("submit",event=>{event.preventDefault();result.textContent=calculate(select.value,Object.fromEntries(new FormData(form)))||"Check the input values.";update();});refresh();
